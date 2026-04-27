@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Information about the magic user",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "SavedItinerary": {
+      "title": "Saved Itinerary",
+      "description": "A magical journey stored in the grimoire",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "city": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "city", "content"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile data"
+    },
+    "/users/{userId}/saved_itineraries/{itineraryId}": {
+      "schema": "SavedItinerary",
+      "description": "Itineraries saved by the user"
+    }
+  }
+}

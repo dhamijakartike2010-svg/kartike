@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUserProfile(data) {
+      return data.uid == request.auth.uid &&
+             data.email is string &&
+             data.displayName is string;
+    }
+
+    function isValidItinerary(data) {
+      return data.uid == request.auth.uid &&
+             data.city is string &&
+             data.content is string &&
+             data.createdAt is string;
+    }
+
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+      
+      match /saved_itineraries/{itineraryId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+  }
+}

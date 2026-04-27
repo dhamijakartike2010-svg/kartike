@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Metamorphous&family=Inter:wght@400;700&display=swap');
+
+html {
+  scroll-behavior: smooth;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Metamorphous", serif;
+  --font-serif: "Crimson Pro", serif;
+  
+  --color-brand-bg: #0A0907;
+  --color-brand-text: #F8F4E1;
+  --color-brand-accent: #E5C05E;
+  --color-brand-muted: #2D271F;
+  --color-brand-surface: #14120F;
+  --color-brand-magic: #8E2424; 
+  --color-brand-glow: #F9D976;
+  --color-brand-sepia: #4A3B2F;
+  --color-luxor-gold: #FFD700;
+  --color-luxor-shimmer: #FFF7D1;
+}
+
+@keyframes mystic-swirl {
+  0% { transform: translate(-10%, -10%) rotate(0deg) scale(1); opacity: 0; }
+  50% { opacity: 0.25; }
+  100% { transform: translate(10%, 10%) rotate(360deg) scale(1.5); opacity: 0; }
+}
+
+@keyframes luxor-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes gold-float {
+  0%, 100% { box-shadow: 0 0 20px rgba(229, 192, 94, 0.1); }
+  50% { box-shadow: 0 0 50px rgba(229, 192, 94, 0.4); }
+}
+
+.luxor-text {
+  background: linear-gradient(90deg, #E5C05E, #FFF7D1, #FFFAEA, #FFF7D1, #E5C05E);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: luxor-shimmer 4s linear infinite;
+  filter: drop-shadow(0 0 15px rgba(229, 192, 94, 0.7));
+}
+
+.luxor-button {
+  background: linear-gradient(135deg, #E5C05E 0%, #B8860B 50%, #E5C05E 100%);
+  background-size: 200% auto;
+  animation: luxor-shimmer 12s linear infinite;
+  @apply shadow-2xl;
+}
+
+.luxor-card {
+  @apply bg-[#14120F]/60 backdrop-blur-2xl border border-brand-accent/20 rounded-[2.5rem] relative overflow-hidden;
+  animation: gold-float 5s ease-in-out infinite;
+}
+
+.luxor-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(229, 192, 94, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); filter: drop-shadow(0 0 10px var(--color-brand-glow)); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { border-color: rgba(212, 175, 55, 0.1); box-shadow: 0 0 20px -10px rgba(212, 175, 55, 0); }
+  50% { border-color: rgba(212, 175, 55, 0.4); box-shadow: 0 0 40px -10px rgba(212, 175, 55, 0.2); }
+}
+
+.animate-float {
+  animation: float 15s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle 4s ease-in-out infinite;
+}
+
+.animate-mystic-swirl {
+  animation: mystic-swirl 30s linear infinite;
+}
+
+.magic-glow-pulse {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.parchment {
+  background-image: url('https://www.transparenttextures.com/patterns/papyros.png');
+}
+
+:root {
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-family: var(--font-serif);
+  background-color: var(--color-brand-bg);
+}
+
+.glass {
+  @apply backdrop-blur-3xl bg-brand-bg/85 border-b border-brand-accent/10;
+}
+
+.glass-card {
+  @apply bg-brand-surface/40 backdrop-blur-xl border border-brand-accent/5 rounded-[2rem];
+}
+
+.magic-border {
+  border: 1px solid transparent;
+  border-image: linear-gradient(to bottom right, #D4AF37, #3D342D, #D4AF37) 1;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.markdown-body h1 { 
+  @apply text-4xl font-display mb-6 tracking-tight; 
+  background: linear-gradient(90deg, #E5C05E, #FFF7D1, #FFFAEA, #FFF7D1, #E5C05E);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: luxor-shimmer 4s linear infinite;
+  filter: drop-shadow(0 0 15px rgba(229, 192, 94, 0.7));
+}
+.markdown-body h2 { 
+  @apply text-2xl font-display mt-8 mb-4; 
+  background: linear-gradient(90deg, #E5C05E, #FFF7D1, #FFFAEA, #FFF7D1, #E5C05E);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: luxor-shimmer 4s linear infinite;
+  filter: drop-shadow(0 0 15px rgba(229, 192, 94, 0.7));
+}
+.markdown-body h3 { 
+  @apply text-xl font-display mt-6 mb-3 opacity-80; 
+  background: linear-gradient(90deg, #E5C05E, #FFF7D1, #FFFAEA, #FFF7D1, #E5C05E);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: luxor-shimmer 4s linear infinite;
+  filter: drop-shadow(0 0 15px rgba(229, 192, 94, 0.7));
+}
+.markdown-body p { @apply mb-4 leading-relaxed font-serif text-lg opacity-90; }
+.markdown-body ul { @apply list-disc pl-5 mb-4 opacity-90; }
+.markdown-body li { @apply mb-2; }
